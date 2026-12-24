@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkyTiger - Tabungan Pink Estetik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Nunito untuk tampilan membulat & imut -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cute: ['Quicksand', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f8',
+                            100: '#ffe6ee',
+                            200: '#ffccd9',
+                            300: '#ffa3bb',
+                            400: '#ff7096',
+                            500: '#f43f70',
+                            600: '#e11d54',
+                        },
+                        plum: {
+                            800: '#5c2d42',
+                            900: '#421e2e',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 8px 24px -4px rgba(244, 63, 112, 0.22)',
+                        card: '0 10px 30px -8px rgba(255, 112, 150, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffeef4 50%, #fff7fa 100%);
+            min-height: 100vh;
+        }
+        /* Pola titik pastel lembut di background */
+        .bg-dots {
+            background-image: radial-gradient(#ffc2d4 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+        /* Animasi masuk halus */
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        /* Animasi melayang lembut untuk harimau mini */
+        .float-slow {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(1.5deg); }
+        }
+        /* Scrollbar pink imut */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffa3bb;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff7096;
+        }
+        /* Hide scrollbar pada tab mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Efek shimmer pada progress bar pink */
+        .progress-shimmer {
+            background-size: 200% 100%;
+            background-image: linear-gradient(90deg, #ff7096 0%, #ffa3bb 50%, #ff7096 100%);
+            animation: shimmer 2.8s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="text-plum-900 bg-dots antialiased selection:bg-blush-200 selection:text-plum-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-[90vw] sm:max-w-xs pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-blush-200 fade-in text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-blush-100 rounded-full flex items-center justify-center">
+                <!-- Mini SVG Pink Tiger Icon -->
+                <svg class="w-12 h-12" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="16" fill="#ff9ebb"/>
+                    <circle cx="30" cy="30" r="9" fill="#ffe6ee"/>
+                    <circle cx="90" cy="30" r="16" fill="#ff9ebb"/>
+                    <circle cx="90" cy="30" r="9" fill="#ffe6ee"/>
+                    <ellipse cx="60" cy="65" rx="44" ry="38" fill="#ffb3c9"/>
+                    <path d="M52 29L60 43L68 29" stroke="#e11d54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 60L34 62M23 70L34 68" stroke="#e11d54" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M98 60L86 62M97 70L86 68" stroke="#e11d54" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="44" cy="62" r="5" fill="#421e2e"/>
+                    <circle cx="42.5" cy="60.5" r="1.8" fill="white"/>
+                    <circle cx="76" cy="62" r="5" fill="#421e2e"/>
+                    <circle cx="74.5" cy="60.5" r="1.8" fill="white"/>
+                    <ellipse cx="34" cy="73" rx="6" ry="3.5" fill="#ff7096" opacity="0.7"/>
+                    <ellipse cx="86" cy="73" rx="6" ry="3.5" fill="#ff7096" opacity="0.7"/>
+                    <ellipse cx="60" cy="74" rx="14" ry="10" fill="#fff5f8"/>
+                    <polygon points="56,69 64,69 60,74" fill="#e11d54"/>
+                    <path d="M53 78Q60 74 67 78" stroke="#421e2e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+            <h3 id="confirm-title" class="font-cute font-bold text-lg text-plum-900 mb-1">Yakin Hapus?</h3>
+            <p id="confirm-message" class="text-sm text-plum-800/75 mb-5">Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="flex gap-3">
+                <button id="confirm-cancel-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-blush-100 text-plum-800 font-bold text-sm hover:bg-blush-200 transition">Batal</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-2xl bg-blush-500 text-white font-bold text-sm hover:bg-blush-600 shadow-soft transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Saldo Manual -->
+    <div id="balance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-blush-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-cute font-bold text-lg text-plum-900 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-blush-100 flex items-center justify-center text-base">✏️</span>
+                    Edit Saldo Utama
+                </h3>
+                <button onclick="closeBalanceModal()" class="w-8 h-8 rounded-xl bg-blush-50 text-plum-800/60 hover:bg-blush-100 hover:text-plum-900 transition flex items-center justify-center font-bold">✕</button>
+            </div>
+            <form id="balance-edit-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Nominal Saldo Baru (Rp)</label>
+                    <input type="number" id="manual-balance-input" required placeholder="Contoh: 150000" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-4 py-3 text-base font-bold text-plum-900 focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                </div>
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-blush-50/80 border border-blush-100 cursor-pointer">
+                    <input type="checkbox" id="record-adjustment-tx" class="mt-0.5 rounded accent-blush-500 w-4 h-4">
+                    <span class="text-xs text-plum-800/80 leading-relaxed">
+                        <strong class="text-plum-900">Catat selisih ke riwayat transaksi</strong><br>
+                        Jika tidak dicentang, hanya angka saldo saja yang berubah langsung.
+                    </span>
+                </label>
+                <div class="flex gap-3 pt-1">
+                    <button type="button" onclick="closeBalanceModal()" class="flex-1 py-2.5 px-4 rounded-2xl bg-blush-100 text-plum-800 font-bold text-sm hover:bg-blush-200 transition">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-blush-400 to-blush-500 text-white font-bold text-sm hover:from-blush-500 hover:to-blush-600 shadow-soft transition">Simpan Saldo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header Estetik Pink Pastel dengan Maskot Harimau Mini Pink -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-blush-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Brand & Maskot SVG Harimau Mini Pink -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blush-100 to-blush-200 border-2 border-white shadow-card flex items-center justify-center shrink-0 float-slow cursor-pointer" onclick="switchTab('dashboard')" title="PinkyTiger Home">
+                    <!-- Maskot Utama: Harimau Mini Pink -->
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Telinga Bulat -->
+                        <circle cx="28" cy="30" r="17" fill="#ff9ebb"/>
+                        <circle cx="28" cy="30" r="9.5" fill="#ffe6ee"/>
+                        <circle cx="92" cy="30" r="17" fill="#ff9ebb"/>
+                        <circle cx="92" cy="30" r="9.5" fill="#ffe6ee"/>
+                        <!-- Kepala -->
+                        <ellipse cx="60" cy="65" rx="45" ry="39" fill="#ffb8ce"/>
+                        <!-- Belang Pink Tua di Dahi -->
+                        <path d="M51 28L60 44L69 28" stroke="#e11d54" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M60 27V40" stroke="#e11d54" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Belang Pink Tua di Pipi Kiri & Kanan -->
+                        <path d="M19 57L33 60M20 68L33 66M25 78L35 74" stroke="#e11d54" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M101 57L87 60M100 68L87 66M95 78L85 74" stroke="#e11d54" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Mata Berkilau Imut -->
+                        <circle cx="43" cy="61" r="5.5" fill="#421e2e"/>
+                        <circle cx="41" cy="59" r="2" fill="#ffffff"/>
+                        <circle cx="77" cy="61" r="5.5" fill="#421e2e"/>
+                        <circle cx="75" cy="59" r="2" fill="#ffffff"/>
+                        <!-- Pipi Merona -->
+                        <ellipse cx="34" cy="73" rx="6.5" ry="3.8" fill="#ff5d8f" opacity="0.55"/>
+                        <ellipse cx="86" cy="73" rx="6.5" ry="3.8" fill="#ff5d8f" opacity="0.55"/>
+                        <!-- Moncong Putih Lembut -->
+                        <ellipse cx="60" cy="75" rx="15" ry="11" fill="#fff5f8"/>
+                        <!-- Hidung Hati/Segitiga -->
+                        <polygon points="55.5,69.5 64.5,69.5 60,74.5" fill="#e11d54"/>
+                        <!-- Senyum Imut -->
+                        <path d="M53 76.5Q56.5 81 60 76.5Q63.5 81 67 76.5" stroke="#421e2e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-cute font-bold text-xl sm:text-2xl text-plum-900 leading-none flex items-center gap-1.5">
+                        PinkyTiger <span class="text-blush-400 text-base">✿</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-blush-500 mt-0.5">Hai cantik! Yuk semangat nabung hari ini 🐾</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="resetAllData()" title="Reset Semua Data ke Rp 0" class="bg-blush-50 hover:bg-rose-100 text-plum-800/80 hover:text-rose-600 border border-blush-200 text-xs font-bold px-3 py-2 rounded-2xl transition flex items-center gap-1.5">
+                    <span>🔄</span>
+                    <span class="hidden sm:inline">Reset Data</span>
+                </button>
+                <button onclick="openQuickAdd()" class="bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-2xl shadow-soft transition flex items-center gap-1.5">
+                    <span class="text-base leading-none">+</span>
+                    <span class="hidden sm:inline">Catat Tabungan</span>
+                    <span class="sm:hidden">Catat</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="max-w-5xl mx-auto px-4 sm:px-6 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-2.5 pt-1">
+            <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-blush-500 text-white shadow-soft">
+                <span>🏠</span> Beranda
+            </button>
+            <button data-tab="transaksi" onclick="switchTab('transaksi')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-plum-800 hover:bg-blush-100 border border-blush-100">
+                <span>💸</span> Transaksi
+            </button>
+            <button data-tab="target" onclick="switchTab('target')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-plum-800 hover:bg-blush-100 border border-blush-100">
+                <span>🎯</span> Target
+            </button>
+            <button data-tab="wishlist" onclick="switchTab('wishlist')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-plum-800 hover:bg-blush-100 border border-blush-100">
+                <span>✨</span> Wishlist
+            </button>
+            <button data-tab="notes" onclick="switchTab('notes')" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-plum-800 hover:bg-blush-100 border border-blush-100">
+                <span>📝</span> Notes
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 pb-20">
+
+        <!-- ================= TAB 1: BERANDA / DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-panel fade-in space-y-6">
+            <!-- Kartu Saldo Utama Gradasi Pink Cantik dengan Dekorasi Harimau Mini -->
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush-400 via-pink-400 to-rose-400 p-6 sm:p-8 text-white shadow-soft border-2 border-white/60">
+                <!-- Dekorasi Lingkaran Lembut -->
+                <div class="absolute -top-10 -right-10 w-44 h-44 bg-white/15 rounded-full blur-xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-blush-200/25 rounded-full blur-xl pointer-events-none"></div>
+
+                <!-- Maskot Harimau Mini Pink Intip di Pojok Kanan Bawah -->
+                <div class="absolute right-3 sm:right-6 bottom-0 w-24 h-24 sm:w-32 sm:h-32 opacity-90 pointer-events-none">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="28" cy="34" r="16" fill="#ffd6e3"/>
+                        <circle cx="28" cy="34" r="8.5" fill="#fff5f8"/>
+                        <circle cx="92" cy="34" r="16" fill="#ffd6e3"/>
+                        <circle cx="92" cy="34" r="8.5" fill="#fff5f8"/>
+                        <ellipse cx="60" cy="70" rx="44" ry="38" fill="#ffe6ee"/>
+                        <path d="M51 35L60 49L69 35" stroke="#ff7096" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 64L34 67M23 75L34 72" stroke="#ff7096" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M98 64L86 67M97 75L86 72" stroke="#ff7096" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="44" cy="67" r="5" fill="#5c2d42"/>
+                        <circle cx="42.5" cy="65.5" r="1.8" fill="#ffffff"/>
+                        <circle cx="76" cy="67" r="5" fill="#5c2d42"/>
+                        <circle cx="74.5" cy="65.5" r="1.8" fill="#ffffff"/>
+                        <ellipse cx="34" cy="78" rx="6" ry="3.5" fill="#ff7096" opacity="0.5"/>
+                        <ellipse cx="86" cy="78" rx="6" ry="3.5" fill="#ff7096" opacity="0.5"/>
+                        <polygon points="56,74 64,74 60,79" fill="#e11d54"/>
+                        <path d="M54 81Q57 85 60 81Q63 85 66 81" stroke="#5c2d42" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <!-- Tangan mungil memegang pinggir -->
+                        <ellipse cx="38" cy="106" rx="11" ry="8" fill="#ffd6e3"/>
+                        <ellipse cx="82" cy="106" rx="11" ry="8" fill="#ffd6e3"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 max-w-md">
+                    <div class="inline-flex items-center gap-1.5 bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-3">
+                        <span>🌸</span> Saldo Tabungan Utama
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <p id="dash-balance" class="font-cute font-bold text-3xl sm:text-5xl tracking-tight drop-shadow-sm">Rp 0</p>
+                        <button onclick="openBalanceModal()" title="Edit Saldo Manual" class="bg-white/25 hover:bg-white/40 active:scale-95 text-white p-2.5 rounded-2xl backdrop-blur-sm border border-white/40 transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
+                            <span>✏️</span>
+                            <span>Edit Saldo</span>
+                        </button>
+                    </div>
+                    <p id="dash-balance-hint" class="text-xs sm:text-sm text-white/90 font-semibold mt-3">
+                        Mulai dari Rp 0 — klik ✏️ untuk atur saldo sendiri kapan saja
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ringkasan Pemasukan & Pengeluaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl p-5 border-2 border-blush-100 shadow-card flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-plum-800/60">Total Pemasukan</span>
+                        <p id="dash-income" class="font-cute font-bold text-2xl text-emerald-600 mt-1">Rp 0</p>
+                        <p id="dash-income-count" class="text-xs font-semibold text-plum-800/60 mt-1">0 kali menabung</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-2xl">
+                        💰
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border-2 border-blush-100 shadow-card flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-plum-800/60">Total Pengeluaran</span>
+                        <p id="dash-expense" class="font-cute font-bold text-2xl text-rose-500 mt-1">Rp 0</p>
+                        <p id="dash-expense-count" class="text-xs font-semibold text-plum-800/60 mt-1">0 kali penarikan</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-2xl">
+                        💸
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dua Kolom: Target Utama & Aktivitas Terakhir -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Preview Target -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-cute font-bold text-lg text-plum-900 flex items-center gap-2">
+                            <span>🎯</span> Target Tabungan
+                        </h3>
+                        <button onclick="switchTab('target')" class="text-xs font-bold text-blush-500 hover:underline">Lihat Semua →</button>
+                    </div>
+                    <div id="dash-targets-preview" class="space-y-3"></div>
+                </div>
+
+                <!-- Preview Riwayat Transaksi Terakhir -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-cute font-bold text-lg text-plum-900 flex items-center gap-2">
+                            <span>🧾</span> Catatan Terakhir
+                        </h3>
+                        <button onclick="switchTab('transaksi')" class="text-xs font-bold text-blush-500 hover:underline">Lihat Semua →</button>
+                    </div>
+                    <div id="dash-recent-tx" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: TRANSAKSI ================= -->
+        <section id="tab-transaksi" class="tab-panel hidden fade-in space-y-6">
+            <!-- Form Input Interaktif -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                <h3 id="tx-form-title" class="font-cute font-bold text-lg text-plum-900 mb-4 flex items-center gap-2">
+                    <span>✍️</span> Tambah Pemasukan / Pengeluaran
+                </h3>
+                <form id="tx-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <input type="hidden" id="tx-edit-id">
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Tanggal Menabung</label>
+                        <input type="date" id="tx-date" required class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Jenis Transaksi</label>
+                        <select id="tx-type" required class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                            <option value="income">💰 Pemasukan (Menabung)</option>
+                            <option value="expense">💸 Pengeluaran (Ambil Tabungan)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Nominal (Rp)</label>
+                        <input type="number" id="tx-amount" min="1" required placeholder="Ketik nominal..." class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Alasan / Keterangan (Tulis sendiri untuk apa)</label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="tx-note" placeholder="Tulis bebas alasanmu di sini..." class="flex-1 rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                            <div class="flex gap-2">
+                                <button type="button" id="tx-cancel-edit" onclick="resetTxForm()" class="hidden bg-blush-100 hover:bg-blush-200 text-plum-800 font-bold px-4 py-2.5 rounded-2xl transition text-sm shrink-0">
+                                    Batal
+                                </button>
+                                <button type="submit" id="tx-submit-btn" class="bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white font-bold px-6 py-2.5 rounded-2xl shadow-soft transition text-sm shrink-0 w-full sm:w-auto">
+                                    Simpan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Riwayat Catatan Keluar Masuk -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="font-cute font-bold text-lg text-plum-900 flex items-center gap-2">
+                        <span>📋</span> Riwayat Keluar Masuk Tabungan
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="tx-search" oninput="renderTransactions()" placeholder="Cari alasan..." class="rounded-2xl border border-blush-200 bg-blush-50/50 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blush-300 w-36 sm:w-44">
+                        <div class="flex bg-blush-50 p-1 rounded-2xl border border-blush-100">
+                            <button onclick="setTxFilter('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-blush-500 text-white transition">Semua</button>
+                            <button onclick="setTxFilter('income')" data-filter="income" class="filter-btn px-2.5 py-1 rounded-xl text-xs font-bold text-plum-800 hover:bg-blush-100 transition">Masuk</button>
+                            <button onclick="setTxFilter('expense')" data-filter="expense" class="filter-btn px-2.5 py-1 rounded-xl text-xs font-bold text-plum-800 hover:bg-blush-100 transition">Keluar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Table -->
+                <div class="overflow-x-auto hidden sm:block">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-blush-100 text-[11px] uppercase tracking-wider text-plum-800/60">
+                                <th class="pb-3 font-bold">Tanggal</th>
+                                <th class="pb-3 font-bold">Jenis</th>
+                                <th class="pb-3 font-bold">Alasan / Keterangan</th>
+                                <th class="pb-3 font-bold text-right">Nominal</th>
+                                <th class="pb-3 font-bold text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-table-body" class="divide-y divide-blush-50 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card List -->
+                <div id="tx-mobile-list" class="space-y-2.5 sm:hidden"></div>
+
+                <!-- Empty State -->
+                <div id="tx-empty-state" class="hidden text-center py-10">
+                    <div class="text-4xl mb-2">🌸</div>
+                    <p class="font-cute font-bold text-plum-900">Belum ada catatan transaksi</p>
+                    <p class="text-xs text-plum-800/65 mt-1">Yuk catat pemasukan atau pengeluaran pertamamu di atas!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: TARGET TABUNGAN ================= -->
+        <section id="tab-target" class="tab-panel hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                <h3 id="target-form-title" class="font-cute font-bold text-lg text-plum-900 mb-4 flex items-center gap-2">
+                    <span>🎯</span> Tambah Target Tabungan
+                </h3>
+                <form id="target-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <input type="hidden" id="target-edit-id">
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Nama Target</label>
+                        <input type="text" id="target-name" required placeholder="Contoh: Liburan ke Bali" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Target Nominal (Rp)</label>
+                        <input type="number" id="target-goal" min="1" required placeholder="Contoh: 1000000" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Terkumpul Saat Ini (Rp)</label>
+                        <input type="number" id="target-current" min="0" value="0" required class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Batas Tanggal (Opsional)</label>
+                        <div class="flex gap-2">
+                            <input type="date" id="target-deadline" class="flex-1 rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                            <button type="submit" id="target-submit-btn" class="bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white font-bold px-4 py-2.5 rounded-2xl shadow-soft transition text-sm shrink-0">
+                                Simpan
+                            </button>
+                            <button type="button" id="target-cancel-edit" onclick="resetTargetForm()" class="hidden bg-blush-100 hover:bg-blush-200 text-plum-800 font-bold px-3 py-2.5 rounded-2xl transition text-sm shrink-0">
+                                Batal
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="target-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="target-empty-state" class="hidden bg-white rounded-3xl p-10 text-center border-2 border-dashed border-blush-200">
+                <div class="text-4xl mb-2">🌈</div>
+                <p class="font-cute font-bold text-plum-900">Belum ada target tabungan</p>
+                <p class="text-xs text-plum-800/65 mt-1">Tentukan impianmu sekarang supaya makin semangat nabung!</p>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: WISHLIST ================= -->
+        <section id="tab-wishlist" class="tab-panel hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                <h3 id="wish-form-title" class="font-cute font-bold text-lg text-plum-900 mb-4 flex items-center gap-2">
+                    <span>✨</span> Tambah ke Wishlist
+                </h3>
+                <form id="wish-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <input type="hidden" id="wish-edit-id">
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Nama Barang Impian</label>
+                        <input type="text" id="wish-name" required placeholder="Contoh: Tas Pink Estetik" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Perkiraan Harga (Rp)</label>
+                        <input type="number" id="wish-price" min="1" required placeholder="Contoh: 250000" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Prioritas</label>
+                        <select id="wish-priority" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                            <option value="Tinggi">🔥 Tinggi</option>
+                            <option value="Sedang" selected>🌸 Sedang</option>
+                            <option value="Rendah">🍀 Rendah</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Catatan (Opsional)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="wish-note" placeholder="Toko / link barang" class="flex-1 rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                            <button type="submit" id="wish-submit-btn" class="bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white font-bold px-4 py-2.5 rounded-2xl shadow-soft transition text-sm shrink-0">
+                                Tambah
+                            </button>
+                            <button type="button" id="wish-cancel-edit" onclick="resetWishForm()" class="hidden bg-blush-100 hover:bg-blush-200 text-plum-800 font-bold px-3 py-2.5 rounded-2xl transition text-sm shrink-0">
+                                Batal
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="wish-empty-state" class="hidden bg-white rounded-3xl p-10 text-center border-2 border-dashed border-blush-200">
+                <div class="text-4xl mb-2">🛍️</div>
+                <p class="font-cute font-bold text-plum-900">Wishlist masih kosong</p>
+                <p class="text-xs text-plum-800/65 mt-1">Tulis barang impian yang ingin kamu beli dari hasil tabunganmu!</p>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: STICKY NOTES ================= -->
+        <section id="tab-notes" class="tab-panel hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-100 shadow-card">
+                <h3 id="note-form-title" class="font-cute font-bold text-lg text-plum-900 mb-4 flex items-center gap-2">
+                    <span>📝</span> Tulis Sticky Note Baru
+                </h3>
+                <form id="note-form" class="space-y-4">
+                    <input type="hidden" id="note-edit-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Judul Catatan</label>
+                            <input type="text" id="note-title" required placeholder="Contoh: Rencana Nabung Bulan Ini" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Warna Sticky Note</label>
+                            <select id="note-color" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition">
+                                <option value="pink">🌸 Pink Pastel</option>
+                                <option value="rose">🌷 Rose Lembut</option>
+                                <option value="peach">🍑 Peach Manis</option>
+                                <option value="lavender">💜 Lavender Imut</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-800/80 mb-1.5">Isi Catatan</label>
+                        <textarea id="note-content" rows="3" required placeholder="Tulis tips, motivasi, atau pengingat menabungmu di sini..." class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-100 transition"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="note-cancel-edit" onclick="resetNoteForm()" class="hidden bg-blush-100 hover:bg-blush-200 text-plum-800 font-bold px-4 py-2.5 rounded-2xl transition text-sm">
+                            Batal
+                        </button>
+                        <button type="submit" id="note-submit-btn" class="bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white font-bold px-6 py-2.5 rounded-2xl shadow-soft transition text-sm">
+                            Simpan Catatan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="notes-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="notes-empty-state" class="hidden bg-white rounded-3xl p-10 text-center border-2 border-dashed border-blush-200">
+                <div class="text-4xl mb-2">💌</div>
+                <p class="font-cute font-bold text-plum-900">Belum ada sticky notes</p>
+                <p class="text-xs text-plum-800/65 mt-1">Tulis pesan semangat atau catatan tabunganmu di sini!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Kecil Imut -->
+    <footer class="text-center py-6 px-4 text-xs font-semibold text-plum-800/50">
+        Dibuat dengan 💖 & harimau mini pink • <span class="text-blush-500 font-bold">PinkyTiger</span>
+    </footer>
+
+    <script>
+        // ================= STATE & STORAGE (V3 - 100% KOSONG TANPA DATA DUMMY) =================
+        const STORAGE_KEY = 'pinkytiger_v3_data';
+
+        function createEmptyStore() {
+            return {
+                transactions: [],
+                targets: [],
+                wishlist: [],
+                notes: [],
+                manualBalanceOffset: 0
+            };
+        }
+
+        function loadStore() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createEmptyStore();
+                const parsed = JSON.parse(raw);
+                return {
+                    transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+                    targets: Array.isArray(parsed.targets) ? parsed.targets : [],
+                    wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+                    notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+                    manualBalanceOffset: Number(parsed.manualBalanceOffset) || 0
+                };
+            } catch (e) {
+                return createEmptyStore();
+            }
+        }
+
+        function saveStore() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    transactions: state.transactions,
+                    targets: state.targets,
+                    wishlist: state.wishlist,
+                    notes: state.notes,
+                    manualBalanceOffset: state.manualBalanceOffset
+                }));
+            } catch (e) {
+                showToast('Gagal menyimpan data ke browser', 'error');
+            }
+        }
+
+        const initialData = loadStore();
+        let state = {
+            ...initialData,
+            currentTab: 'dashboard',
+            txFilter: 'all'
+        };
+
+        // ================= UTILITIES =================
+        function getTodayISO() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function formatRupiah(num) {
+            const n = Number(num) || 0;
+            const prefix = n < 0 ? '-Rp ' : 'Rp ';
+            return prefix + Math.abs(n).toLocaleString('id-ID');
+        }
+
+        function formatDateID(iso) {
+            if (!iso) return '-';
+            try {
+                const [y, m, d] = iso.split('-');
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+            } catch (e) {
+                return iso;
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const isErr = type === 'error';
+            el.className = `pointer-events-auto fade-in px-4 py-3 rounded-2xl shadow-lg border-2 text-xs sm:text-sm font-bold flex items-center gap-2 ${
+                isErr ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-white border-blush-200 text-plum-900'
+            }`;
+            el.innerHTML = `<span>${isErr ? '⚠️' : '🌸'}</span><span>${escapeHTML(msg)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-6px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 2600);
+        }
+
+        let confirmCallback = null;
+        function askConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirm() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirm();
+        });
+
+        function getTotals() {
+            let income = 0, expense = 0, incomeCount = 0, expenseCount = 0;
+            state.transactions.forEach(tx => {
+                if (tx.type === 'income') {
+                    income += Number(tx.amount);
+                    incomeCount++;
+                } else {
+                    expense += Number(tx.amount);
+                    expenseCount++;
+                }
+            });
+            const balance = (income - expense) + (Number(state.manualBalanceOffset) || 0);
+            return { income, expense, balance, incomeCount, expenseCount };
+        }
+
+        // ================= NAVIGATION =================
+        function switchTab(tabName) {
+            state.currentTab = tabName;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(`tab-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.className = isActive
+                    ? 'tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-blush-500 text-white shadow-soft'
+                    : 'tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-plum-800 hover:bg-blush-100 border border-blush-100';
+            });
+            renderAll();
+        }
+
+        function openQuickAdd() {
+            switchTab('transaksi');
+            setTimeout(() => document.getElementById('tx-amount').focus(), 120);
+        }
+
+        // ================= MANUAL BALANCE & RESET ALL =================
+        function openBalanceModal() {
+            const { balance } = getTotals();
+            document.getElementById('manual-balance-input').value = balance;
+            document.getElementById('record-adjustment-tx').checked = false;
+            const modal = document.getElementById('balance-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('manual-balance-input').focus(), 100);
+        }
+
+        function closeBalanceModal() {
+            const modal = document.getElementById('balance-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('balance-edit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newBalance = Number(document.getElementById('manual-balance-input').value) || 0;
+            const recordTx = document.getElementById('record-adjustment-tx').checked;
+            const { income, expense, balance: currentBalance } = getTotals();
+            const diff = newBalance - currentBalance;
+
+            if (diff === 0) {
+                closeBalanceModal();
+                return;
+            }
+
+            if (recordTx) {
+                state.transactions.push({
+                    id: 'tx_' + Date.now(),
+                    date: getTodayISO(),
+                    type: diff > 0 ? 'income' : 'expense',
+                    amount: Math.abs(diff),
+                    note: 'Penyesuaian saldo manual'
+                });
+            } else {
+                state.manualBalanceOffset = newBalance - (income - expense);
+            }
+
+            saveStore();
+            closeBalanceModal();
+            showToast('Saldo utama berhasil diperbarui!');
+            renderAll();
+        });
+
+        function resetAllData() {
+            askConfirm('Reset Semua Data?', 'Semua saldo, transaksi, target, wishlist, dan notes akan dikosongkan kembali ke Rp 0.', () => {
+                state.transactions = [];
+                state.targets = [];
+                state.wishlist = [];
+                state.notes = [];
+                state.manualBalanceOffset = 0;
+                saveStore();
+                resetTxForm();
+                resetTargetForm();
+                resetWishForm();
+                resetNoteForm();
+                showToast('Semua data berhasil direset ke Rp 0!');
+                renderAll();
+            });
+        }
+
+        // ================= RENDER: DASHBOARD =================
+        function renderDashboard() {
+            const { income, expense, balance, incomeCount, expenseCount } = getTotals();
+            document.getElementById('dash-balance').textContent = formatRupiah(balance);
+            document.getElementById('dash-income').textContent = formatRupiah(income);
+            document.getElementById('dash-expense').textContent = formatRupiah(expense);
+            document.getElementById('dash-income-count').textContent = `${incomeCount} kali menabung`;
+            document.getElementById('dash-expense-count').textContent = `${expenseCount} kali penarikan`;
+            document.getElementById('dash-balance-hint').textContent = state.manualBalanceOffset !== 0
+                ? 'Saldo disesuaikan manual — klik ✏️ kapan saja untuk ubah'
+                : 'Mulai dari Rp 0 — klik ✏️ untuk atur saldo sendiri kapan saja';
+
+            // Preview Targets
+            const tPreview = document.getElementById('dash-targets-preview');
+            if (state.targets.length === 0) {
+                tPreview.innerHTML = `
+                    <div class="text-center py-6 bg-blush-50/70 rounded-2xl border-2 border-dashed border-blush-200">
+                        <p class="text-2xl mb-1">🎯</p>
+                        <p class="text-sm font-bold text-plum-900">Belum ada target tabungan</p>
+                        <button onclick="switchTab('target')" class="mt-2 text-xs font-bold text-blush-500 hover:underline">+ Buat Target Pertama</button>
+                    </div>
+                `;
+            } else {
+                tPreview.innerHTML = state.targets.slice(0, 3).map(t => {
+                    const pct = Math.min(100, Math.round((Number(t.current) / Number(t.goal)) * 100) || 0);
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-blush-50/60 border border-blush-100">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-sm font-bold text-plum-900 truncate pr-2">${escapeHTML(t.name)}</span>
+                                <span class="text-xs font-bold text-blush-600 shrink-0">${pct}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-blush-100">
+                                <div class="h-full progress-shimmer rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] font-semibold text-plum-800/65 mt-1.5">
+                                <span>${formatRupiah(t.current)}</span>
+                                <span>${formatRupiah(t.goal)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Preview Recent Transactions
+            const recentEl = document.getElementById('dash-recent-tx');
+            const top4 = [...state.transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+            if (top4.length === 0) {
+                recentEl.innerHTML = `
+                    <div class="text-center py-6 bg-blush-50/70 rounded-2xl border-2 border-dashed border-blush-200">
+                        <p class="text-2xl mb-1">🌸</p>
+                        <p class="text-sm font-bold text-plum-900">Belum ada transaksi tercatat</p>
+                        <button onclick="openQuickAdd()" class="mt-2 text-xs font-bold text-blush-500 hover:underline">+ Catat Tabungan Pertama</button>
+                    </div>
+                `;
+            } else {
+                recentEl.innerHTML = top4.map(tx => {
+                    const isInc = tx.type === 'income';
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-2xl bg-blush-50/50 border border-blush-100">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-xl ${isInc ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-500'} flex items-center justify-center text-sm font-bold shrink-0">
+                                    ${isInc ? '↓' : '↑'}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-plum-900 truncate">${escapeHTML(tx.note || (isInc ? 'Pemasukan' : 'Pengeluaran'))}</p>
+                                    <p class="text-[11px] font-semibold text-plum-800/60">${formatDateID(tx.date)}</p>
+                                </div>
+                            </div>
+                            <p class="text-sm font-bold shrink-0 ml-2 ${isInc ? 'text-emerald-600' : 'text-rose-500'}">
+                                ${isInc ? '+' : '-'}${formatRupiah(tx.amount)}
+                            </p>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ================= TRANSAKSI CRUD =================
+        function setTxFilter(filter) {
+            state.txFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isAct = btn.dataset.filter === filter;
+                btn.className = isAct
+                    ? 'filter-btn px-2.5 py-1 rounded-xl text-xs font-bold bg-blush-500 text-white transition'
+                    : 'filter-btn px-2.5 py-1 rounded-xl text-xs font-bold text-plum-800 hover:bg-blush-100 transition';
+            });
+            renderTransactions();
+        }
+
+        function renderTransactions() {
+            const q = (document.getElementById('tx-search')?.value || '').toLowerCase();
+            let list = [...state.transactions].sort((a, b) => b.date.localeCompare(a.date));
+            if (state.txFilter !== 'all') list = list.filter(t => t.type === state.txFilter);
+            if (q) list = list.filter(t => (t.note || '').toLowerCase().includes(q));
+
+            const tbody = document.getElementById('tx-table-body');
+            const mList = document.getElementById('tx-mobile-list');
+            const empty = document.getElementById('tx-empty-state');
+
+            if (list.length === 0) {
+                tbody.innerHTML = '';
+                mList.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            tbody.innerHTML = list.map(tx => {
+                const isInc = tx.type === 'income';
+                return `
+                    <tr class="hover:bg-blush-50/50 transition">
+                        <td class="py-3.5 text-plum-800/80 font-semibold whitespace-nowrap">${formatDateID(tx.date)}</td>
+                        <td class="py-3.5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${isInc ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                                ${isInc ? 'Pemasukan' : 'Pengeluaran'}
+                            </span>
+                        </td>
+                        <td class="py-3.5 text-plum-900 font-semibold">${escapeHTML(tx.note || '-')}</td>
+                        <td class="py-3.5 text-right font-bold whitespace-nowrap ${isInc ? 'text-emerald-600' : 'text-rose-500'}">
+                            ${isInc ? '+' : '-'}${formatRupiah(tx.amount)}
+                        </td>
+                        <td class="py-3.5 text-center whitespace-nowrap">
+                            <button onclick="editTransaction('${tx.id}')" title="Edit" class="p-1.5 rounded-xl hover:bg-blush-100 transition mr-1">✏️</button>
+                            <button onclick="deleteTransaction('${tx.id}')" title="Hapus" class="p-1.5 rounded-xl hover:bg-rose-50 transition">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            mList.innerHTML = list.map(tx => {
+                const isInc = tx.type === 'income';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-blush-50/50 border border-blush-100 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isInc ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">${isInc ? 'Masuk' : 'Keluar'}</span>
+                                <span class="text-[11px] font-semibold text-plum-800/60">${formatDateID(tx.date)}</span>
+                            </div>
+                            <p class="text-sm font-bold text-plum-900 truncate">${escapeHTML(tx.note || '-')}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-sm font-bold mr-1 ${isInc ? 'text-emerald-600' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatRupiah(tx.amount)}</span>
+                            <button onclick="editTransaction('${tx.id}')" class="p-1.5 rounded-xl bg-white border border-blush-100">✏️</button>
+                            <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-xl bg-white border border-blush-100">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('tx-edit-id').value;
+            const tx = {
+                id: editId || 'tx_' + Date.now(),
+                date: document.getElementById('tx-date').value,
+                type: document.getElementById('tx-type').value,
+                amount: Number(document.getElementById('tx-amount').value),
+                note: document.getElementById('tx-note').value.trim()
+            };
+            if (editId) {
+                const idx = state.transactions.findIndex(t => t.id === editId);
+                if (idx !== -1) state.transactions[idx] = tx;
+                showToast('Transaksi berhasil diperbarui!');
+            } else {
+                state.transactions.push(tx);
+                showToast(tx.type === 'income' ? 'Pemasukan berhasil dicatat!' : 'Pengeluaran berhasil dicatat!');
+            }
+            saveStore();
+            resetTxForm();
+            renderAll();
+        });
+
+        function editTransaction(id) {
+            const tx = state.transactions.find(t => t.id === id);
+            if (!tx) return;
+            document.getElementById('tx-edit-id').value = tx.id;
+            document.getElementById('tx-date').value = tx.date;
+            document.getElementById('tx-type').value = tx.type;
+            document.getElementById('tx-amount').value = tx.amount;
+            document.getElementById('tx-note').value = tx.note || '';
+            document.getElementById('tx-form-title').innerHTML = '<span>✏️</span> Edit Transaksi';
+            document.getElementById('tx-submit-btn').textContent = 'Update';
+            document.getElementById('tx-cancel-edit').classList.remove('hidden');
+            document.getElementById('tx-amount').focus();
+        }
+
+        function resetTxForm() {
+            document.getElementById('tx-form').reset();
+            document.getElementById('tx-edit-id').value = '';
+            document.getElementById('tx-date').value = getTodayISO();
+            document.getElementById('tx-form-title').innerHTML = '<span>✍️</span> Tambah Pemasukan / Pengeluaran';
+            document.getElementById('tx-submit-btn').textContent = 'Simpan';
+            document.getElementById('tx-cancel-edit').classList.add('hidden');
+        }
+
+        function deleteTransaction(id) {
+            askConfirm('Hapus Transaksi?', 'Catatan ini akan dihapus dan total saldo akan dihitung ulang.', () => {
+                state.transactions = state.transactions.filter(t => t.id !== id);
+                saveStore();
+                showToast('Transaksi dihapus.');
+                renderAll();
+            });
+        }
+
+        // ================= TARGET CRUD =================
+        function renderTargets() {
+            const listEl = document.getElementById('target-list');
+            const empty = document.getElementById('target-empty-state');
+            if (state.targets.length === 0) {
+                listEl.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            listEl.innerHTML = state.targets.map(t => {
+                const pct = Math.min(100, Math.round((Number(t.current) / Number(t.goal)) * 100) || 0);
+                const done = pct >= 100;
+                return `
+                    <div class="bg-white rounded-3xl p-5 border-2 ${done ? 'border-emerald-200' : 'border-blush-100'} shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div>
+                                    <h4 class="font-cute font-bold text-lg text-plum-900 flex items-center gap-1.5">
+                                        <span>${done ? '🎉' : '🌸'}</span> ${escapeHTML(t.name)}
+                                    </h4>
+                                    ${t.deadline ? `<p class="text-[11px] font-semibold text-plum-800/60 mt-0.5">Batas: ${formatDateID(t.deadline)}</p>` : ''}
+                                </div>
+                                <div class="flex gap-1 shrink-0">
+                                    <button onclick="editTarget('${t.id}')" title="Edit" class="p-1.5 rounded-xl hover:bg-blush-100 transition">✏️</button>
+                                    <button onclick="deleteTarget('${t.id}')" title="Hapus" class="p-1.5 rounded-xl hover:bg-rose-50 transition">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="w-full h-3.5 bg-blush-50 rounded-full overflow-hidden border border-blush-100 mb-2">
+                                <div class="h-full ${done ? 'bg-emerald-400' : 'progress-shimmer'} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-plum-900">${formatRupiah(t.current)} <span class="font-semibold text-plum-800/50">/ ${formatRupiah(t.goal)}</span></span>
+                                <span class="${done ? 'text-emerald-600' : 'text-blush-500'}">${pct}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('target-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('target-edit-id').value;
+            const target = {
+                id: editId || 't_' + Date.now(),
+                name: document.getElementById('target-name').value.trim(),
+                goal: Number(document.getElementById('target-goal').value),
+                current: Number(document.getElementById('target-current').value) || 0,
+                deadline: document.getElementById('target-deadline').value
+            };
+            if (editId) {
+                const idx = state.targets.findIndex(t => t.id === editId);
+                if (idx !== -1) state.targets[idx] = target;
+                showToast('Target tabungan diperbarui!');
+            } else {
+                state.targets.push(target);
+                showToast('Target tabungan ditambahkan!');
+            }
+            saveStore();
+            resetTargetForm();
+            renderAll();
+        });
+
+        function editTarget(id) {
+            const t = state.targets.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('target-edit-id').value = t.id;
+            document.getElementById('target-name').value = t.name;
+            document.getElementById('target-goal').value = t.goal;
+            document.getElementById('target-current').value = t.current;
+            document.getElementById('target-deadline').value = t.deadline || '';
+            document.getElementById('target-form-title').innerHTML = '<span>✏️</span> Edit Target Tabungan';
+            document.getElementById('target-submit-btn').textContent = 'Update';
+            document.getElementById('target-cancel-edit').classList.remove('hidden');
+            document.getElementById('target-name').focus();
+        }
+
+        function resetTargetForm() {
+            document.getElementById('target-form').reset();
+            document.getElementById('target-edit-id').value = '';
+            document.getElementById('target-current').value = 0;
+            document.getElementById('target-form-title').innerHTML = '<span>🎯</span> Tambah Target Tabungan';
+            document.getElementById('target-submit-btn').textContent = 'Simpan';
+            document.getElementById('target-cancel-edit').classList.add('hidden');
+        }
+
+        function deleteTarget(id) {
+            askConfirm('Hapus Target?', 'Target tabungan ini akan dihapus dari daftarmu.', () => {
+                state.targets = state.targets.filter(t => t.id !== id);
+                saveStore();
+                showToast('Target dihapus.');
+                renderAll();
+            });
+        }
+
+        // ================= WISHLIST CRUD =================
+        function renderWishlist() {
+            const listEl = document.getElementById('wish-list');
+            const empty = document.getElementById('wish-empty-state');
+            if (state.wishlist.length === 0) {
+                listEl.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            listEl.innerHTML = state.wishlist.map(w => {
+                const pColor = w.priority === 'Tinggi'
+                    ? 'bg-rose-100 text-rose-600'
+                    : (w.priority === 'Rendah' ? 'bg-emerald-100 text-emerald-700' : 'bg-blush-100 text-blush-600');
+                return `
+                    <div class="bg-white rounded-3xl p-5 border-2 ${w.achieved ? 'border-emerald-200 opacity-85' : 'border-blush-100'} shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${pColor}">${escapeHTML(w.priority)}</span>
+                                <div class="flex gap-1">
+                                    <button onclick="editWish('${w.id}')" title="Edit" class="text-xs p-1 rounded-lg hover:bg-blush-50 transition">✏️</button>
+                                    <button onclick="deleteWish('${w.id}')" title="Hapus" class="text-xs p-1 rounded-lg hover:bg-rose-50 transition">🗑️</button>
+                                </div>
+                            </div>
+                            <h4 class="font-cute font-bold text-base text-plum-900 ${w.achieved ? 'line-through text-plum-800/50' : ''}">${escapeHTML(w.name)}</h4>
+                            <p class="font-bold text-blush-600 text-sm mt-1">${formatRupiah(w.price)}</p>
+                            ${w.note ? `<p class="text-xs text-plum-800/65 mt-2 break-words">${escapeHTML(w.note)}</p>` : ''}
+                        </div>
+                        <button onclick="toggleWishStatus('${w.id}')" class="mt-4 w-full py-2 rounded-2xl text-xs font-bold transition ${
+                            w.achieved ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-blush-50 text-blush-600 hover:bg-blush-100 border border-blush-200'
+                        }">
+                            ${w.achieved ? '✅ Sudah Tercapai' : 'Tandai Tercapai'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('wish-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('wish-edit-id').value;
+            const existing = editId ? state.wishlist.find(x => x.id === editId) : null;
+            const item = {
+                id: editId || 'w_' + Date.now(),
+                name: document.getElementById('wish-name').value.trim(),
+                price: Number(document.getElementById('wish-price').value),
+                priority: document.getElementById('wish-priority').value,
+                note: document.getElementById('wish-note').value.trim(),
+                achieved: existing ? existing.achieved : false
+            };
+            if (editId) {
+                const idx = state.wishlist.findIndex(x => x.id === editId);
+                if (idx !== -1) state.wishlist[idx] = item;
+                showToast('Wishlist diperbarui!');
+            } else {
+                state.wishlist.push(item);
+                showToast('Item ditambahkan ke Wishlist!');
+            }
+            saveStore();
+            resetWishForm();
+            renderAll();
+        });
+
+        function editWish(id) {
+            const w = state.wishlist.find(x => x.id === id);
+            if (!w) return;
+            document.getElementById('wish-edit-id').value = w.id;
+            document.getElementById('wish-name').value = w.name;
+            document.getElementById('wish-price').value = w.price;
+            document.getElementById('wish-priority').value = w.priority;
+            document.getElementById('wish-note').value = w.note || '';
+            document.getElementById('wish-form-title').innerHTML = '<span>✏️</span> Edit Wishlist';
+            document.getElementById('wish-submit-btn').textContent = 'Update';
+            document.getElementById('wish-cancel-edit').classList.remove('hidden');
+            document.getElementById('wish-name').focus();
+        }
+
+        function resetWishForm() {
+            document.getElementById('wish-form').reset();
+            document.getElementById('wish-edit-id').value = '';
+            document.getElementById('wish-form-title').innerHTML = '<span>✨</span> Tambah ke Wishlist';
+            document.getElementById('wish-submit-btn').textContent = 'Tambah';
+            document.getElementById('wish-cancel-edit').classList.add('hidden');
+        }
+
+        function toggleWishStatus(id) {
+            const w = state.wishlist.find(x => x.id === id);
+            if (!w) return;
+            w.achieved = !w.achieved;
+            saveStore();
+            showToast(w.achieved ? 'Yeay! Wishlist tercapai! 🎉' : 'Status wishlist dikembalikan.');
+            renderAll();
+        }
+
+        function deleteWish(id) {
+            askConfirm('Hapus Wishlist?', 'Item ini akan dihapus dari daftar impianmu.', () => {
+                state.wishlist = state.wishlist.filter(x => x.id !== id);
+                saveStore();
+                showToast('Item wishlist dihapus.');
+                renderAll();
+            });
+        }
+
+        // ================= STICKY NOTES CRUD =================
+        function renderNotes() {
+            const listEl = document.getElementById('notes-list');
+            const empty = document.getElementById('notes-empty-state');
+            if (state.notes.length === 0) {
+                listEl.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            const styles = {
+                pink: 'bg-[#ffe8f0] border-[#ffc2d6]',
+                rose: 'bg-[#ffe4ec] border-[#ffb3c6]',
+                peach: 'bg-[#fff0e6] border-[#ffd6ba]',
+                lavender: 'bg-[#f3e8ff] border-[#dfc4ff]'
+            };
+
+            listEl.innerHTML = state.notes.map(n => `
+                <div class="rounded-3xl p-5 border-2 ${styles[n.color] || styles.pink} shadow-card flex flex-col justify-between min-h-[150px] transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h4 class="font-cute font-bold text-base text-plum-900">${escapeHTML(n.title)}</h4>
+                            <div class="flex gap-1 shrink-0">
+                                <button onclick="editNote('${n.id}')" title="Edit" class="p-1 rounded-lg hover:bg-white/60 transition text-xs">✏️</button>
+                                <button onclick="deleteNote('${n.id}')" title="Hapus" class="p-1 rounded-lg hover:bg-white/60 transition text-xs">🗑️</button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-plum-900/85 whitespace-pre-wrap leading-relaxed">${escapeHTML(n.content)}</p>
+                    </div>
+                    <p class="text-[10px] font-bold text-plum-800/50 mt-4">📌 ${formatDateID(n.date)}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('note-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('note-edit-id').value;
+            const note = {
+                id: editId || 'n_' + Date.now(),
+                title: document.getElementById('note-title').value.trim(),
+                content: document.getElementById('note-content').value.trim(),
+                color: document.getElementById('note-color').value,
+                date: getTodayISO()
+            };
+            if (editId) {
+                const idx = state.notes.findIndex(x => x.id === editId);
+                if (idx !== -1) state.notes[idx] = note;
+                showToast('Catatan diperbarui!');
+            } else {
+                state.notes.unshift(note);
+                showToast('Sticky note disimpan!');
+            }
+            saveStore();
+            resetNoteForm();
+            renderAll();
+        });
+
+        function editNote(id) {
+            const n = state.notes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('note-edit-id').value = n.id;
+            document.getElementById('note-title').value = n.title;
+            document.getElementById('note-content').value = n.content;
+            document.getElementById('note-color').value = n.color || 'pink';
+            document.getElementById('note-form-title').innerHTML = '<span>✏️</span> Edit Sticky Note';
+            document.getElementById('note-submit-btn').textContent = 'Update Catatan';
+            document.getElementById('note-cancel-edit').classList.remove('hidden');
+            document.getElementById('note-title').focus();
+        }
+
+        function resetNoteForm() {
+            document.getElementById('note-form').reset();
+            document.getElementById('note-edit-id').value = '';
+            document.getElementById('note-form-title').innerHTML = '<span>📝</span> Tulis Sticky Note Baru';
+            document.getElementById('note-submit-btn').textContent = 'Simpan Catatan';
+            document.getElementById('note-cancel-edit').classList.add('hidden');
+        }
+
+        function deleteNote(id) {
+            askConfirm('Hapus Catatan?', 'Sticky note ini akan dihapus secara permanen.', () => {
+                state.notes = state.notes.filter(x => x.id !== id);
+                saveStore();
+                showToast('Catatan dihapus.');
+                renderAll();
+            });
+        }
+
+        // ================= INIT =================
+        function renderAll() {
+            renderDashboard();
+            renderTransactions();
+            renderTargets();
+            renderWishlist();
+            renderNotes();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('tx-date').value = getTodayISO();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
